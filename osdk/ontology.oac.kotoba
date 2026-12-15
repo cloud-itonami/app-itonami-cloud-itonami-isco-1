@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco1managers.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1")
+  (:iri-base "https://itonami.cloud/ns/isco1-managers#")
+
+  (class :isco1-managers/ManagementUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/unitCode :isco1-managers/unitName :isco1-managers/description :isco1-managers/isActive])
+    (:invariant "forall case in OperationalCase where case.status == 'published' implies exists evidence in EvidenceArtifact where evidence.parentCase == cas")
+    (:meaning "Enforces that every published OperationalCase must have at least one verified EvidenceArtifact before release."))
+
+  (class :isco1-managers/ManagementRole
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/roleCode :isco1-managers/roleName :isco1-managers/roleNameJa :isco1-managers/seniorityLevel :isco1-managers/isActive :isco1-managers/lastModified])
+    (:invariant "forall role in ManagementRole where role.isActive == true implies exactly one unit in ManagementUnit where unit.isActive == true and role.pa")
+    (:meaning "Ensures that a ManagementRole is always linked to exactly one active ManagementUnit."))
+
+  (class :isco1-managers/OperationalCase
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/caseSlug :isco1-managers/caseTitle :isco1-managers/domain :isco1-managers/status :isco1-managers/complexityScore])
+    (:invariant "forall profile in GovernanceProfile where profile.roboticsEnabled == true implies (now() - profile.lastSynced) < 24h")
+    (:meaning "Guarantees that governance profiles are not stale beyond the configured sync interval."))
+
+  (class :isco1-managers/EvidenceArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/artifactType :isco1-managers/sourcePath :isco1-managers/checksum :isco1-managers/isVerified :isco1-managers/verifiedAt])
+    (:invariant "forall goal in SocialImpactGoal where goal.isActive == true implies exists unit in ManagementUnit where unit.isActive == true and goal.suppo")
+    (:meaning "Requires that every active SocialImpactGoal is linked to at least one ManagementUnit for accountability."))
+
+  (class :isco1-managers/GovernanceProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/profileSlug :isco1-managers/sourceCommit :isco1-managers/cronSchedule :isco1-managers/roboticsEnabled :isco1-managers/lastSynced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Hermes bot profile configuration that governs automated evidence collection and compliance monitoring for ISCO cases."))
+
+  (class :isco1-managers/SocialImpactGoal
+    (:extends [:kotoba/Resource])
+    (:implements [:isco1-managers/DomainGovernedArtifact])
+    (:primary-key :isco1-managers/entityId)
+    (:required [:isco1-managers/entityId :isco1-managers/goalCode :isco1-managers/goalName :isco1-managers/description :isco1-managers/targetMetric :isco1-managers/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A declared social impact objective (fair hiring, skills mobility, local jobs) associated with the ISCO taxonomy app."))
+
+  (relation :isco1-managers/unitContainsRole
+    (:from :isco1-managers/ManagementUnit)
+    (:to :isco1-managers/ManagementRole)
+    (:foreign-key :isco1-managers/entityId))
+
+  (relation :isco1-managers/roleAssignedToCase
+    (:from :isco1-managers/ManagementRole)
+    (:to :isco1-managers/OperationalCase)
+    (:foreign-key :isco1-managers/entityId))
+
+  (relation :isco1-managers/caseHasEvidence
+    (:from :isco1-managers/OperationalCase)
+    (:to :isco1-managers/EvidenceArtifact)
+    (:foreign-key :isco1-managers/entityId))
+
+  (relation :isco1-managers/profileMonitorsCase
+    (:from :isco1-managers/GovernanceProfile)
+    (:to :isco1-managers/OperationalCase)
+    (:foreign-key :isco1-managers/entityId))
+
+  (relation :isco1-managers/unitPursuesGoal
+    (:from :isco1-managers/ManagementUnit)
+    (:to :isco1-managers/SocialImpactGoal)
+    (:foreign-key :isco1-managers/entityId))
+
+  (action :isco1-managers/publish-case
+    (:target :isco1-managers/OperationalCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an OperationalCase from draft or review status to published, making it available in the ISCO taxonomy console."))
+
+  (action :isco1-managers/verify-evidence
+    (:target :isco1-managers/EvidenceArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an EvidenceArtifact as verified after checksum validation and content review, recording the verification timestamp."))
+
+  (action :isco1-managers/sync-governance-profile
+    (:target :isco1-managers/GovernanceProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pulls the latest Hermes profile configuration from the source repository commit and updates the local governance record."))
+
+  (action :isco1-managers/deactivate-role
+    (:target :isco1-managers/ManagementRole)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a ManagementRole to inactive status, preventing new case assignments while preserving historical links."))
+
+  (action :isco1-managers/register-impact-goal
+    (:target :isco1-managers/SocialImpactGoal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a SocialImpactGoal record with target metrics and links it to the relevant ManagementUnit."))
+
+)
