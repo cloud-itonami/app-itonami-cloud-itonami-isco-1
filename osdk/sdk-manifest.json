@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-1-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco1",
+  "ontologySha256": "2c70e79d12a9bdbba9f1ff8e355ab1de3c1b6ff0d8e010f9e740690bd0b06382",
+  "ontologyMetadataSha256": "30c0a787c6c6ce22a2491d0c41016e127a9d1b37297ea3aa788686714c5d98f4",
+  "sdkTreeSha256": "cdd476190529c3e0870a4716e23e280c29ee9068b8ecbe1003c864c3d51153e8",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "715e3b9c7c8a39203a729317ea55c94650a437168603e020ee4a327688e488f8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0d0a5ed8f98fa6d930b76972ade8fef64640bd6ddcf9716fdfd25ca4aeb06aad"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "cc31f59b01f1377b740f7b4f20aee53945e92e2b103f5209b14f75ad814481be"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateRole.ts",
+      "sha256": "9663b8109d2d46d3f435137cc5a4a80fd601be7069b20aec8d4bda828ab61de4"
+    },
+    {
+      "path": "sdk/ontology/actions/publishCase.ts",
+      "sha256": "427f73a8158cde184a872a334bbf2f995cf6c6d95226687108c9ac7c7432d28e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerImpactGoal.ts",
+      "sha256": "bdfcac182a85c6e174291f0b8d9b34bba98e3df804c22871139569a45b19743a"
+    },
+    {
+      "path": "sdk/ontology/actions/syncGovernanceProfile.ts",
+      "sha256": "be20279365cd1ae8b695c500edba19c2c75e623d8afd36e58fba40731987a3a1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyEvidence.ts",
+      "sha256": "bf1c082ab64d5aef0deedcd90b8012c10c7e4b633ca5e4c0e820c97ef3829b26"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3140b83ff246d591a6775d2ed94681fed15a6c5071ec68121311c8a105e9499d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1d7b5c60cf680c04c9e54cb9ad35e0f528a840babc6efd3733e635d13c3c2fa3"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceArtifact.ts",
+      "sha256": "05fa33af574e08952b298e73e1fe1cc022ff866af5cc2555d66c2e887d9b95ba"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceProfile.ts",
+      "sha256": "e690a7243f7530d11a73754b9624ae6727c646db8b6f931c624394d9db3c1472"
+    },
+    {
+      "path": "sdk/ontology/objects/ManagementRole.ts",
+      "sha256": "36758a3ca09b4404833600b84d1580bc2f334815cfef26e616b80627eb46db4b"
+    },
+    {
+      "path": "sdk/ontology/objects/ManagementUnit.ts",
+      "sha256": "7b5ac05b25fc0da646c928b9aec7b905de29e54f4099dc01c3272e2536788e76"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationalCase.ts",
+      "sha256": "96759330ccb829b5078c4047a67ca91f2382553214e8710f887d89bd4ff15480"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialImpactGoal.ts",
+      "sha256": "6d7bcc55532dde8fc9f6407828f9cc8907f205d01643bd7680961520ffaf2503"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
