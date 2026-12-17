@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManagementRole } from './ManagementRole.js';
-import type { EvidenceArtifact } from './EvidenceArtifact.js';
-import type { GovernanceProfile } from './GovernanceProfile.js';
+import type { Isco1ConceptNode } from './Isco1ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperationalCase {
+export namespace Isco1CrosswalkEdge {
   export type PropertyKeys =
-    | 'caseSlug'
-    | 'caseTitle'
-    | 'complexityScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'domain'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRole: $SingleLinkAccessor<ManagementRole>;
-    readonly evidenceItems: EvidenceArtifact.ObjectSet;
-    readonly governingProfile: $SingleLinkAccessor<GovernanceProfile>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseSlug'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseSlug: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseTitle'
+     *   display name: 'ConceptNodeId'
      */
-    readonly caseTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplexityScore'
-     */
-    readonly complexityScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +58,15 @@ export namespace OperationalCase {
     /**
      *   property status: active
      *
-     *   display name: 'Domain'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly domain: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -96,9 +82,33 @@ export namespace OperationalCase {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'MappingRelation'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace OperationalCase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperationalCase, OperationalCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1CrosswalkEdge, Isco1CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperationalCase.Props = keyof OperationalCase.Props,
-  > = $Osdk.Instance<OperationalCase, OPTIONS, K>;
+    K extends keyof Isco1CrosswalkEdge.Props = keyof Isco1CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperationalCase.Props = keyof OperationalCase.Props,
+    K extends keyof Isco1CrosswalkEdge.Props = keyof Isco1CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperationalCase extends $ObjectTypeDefinition {
+export interface Isco1CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperationalCase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperationalCase.ObjectSet;
-    props: OperationalCase.Props;
-    linksType: OperationalCase.Links;
-    strictProps: OperationalCase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperationalCase';
-    description: 'A concrete management scenario or case study used for training, evidence collection, or process validation within the ISCO taxonomy.';
-    displayName: 'Operational Case';
+    objectSet: Isco1CrosswalkEdge.ObjectSet;
+    props: Isco1CrosswalkEdge.Props;
+    linksType: Isco1CrosswalkEdge.Links;
+    strictProps: Isco1CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1 concepts to external registries.';
+    displayName: 'ISCO-1 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,38 +160,30 @@ export interface OperationalCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRole: $ObjectMetadata.Link<ManagementRole, false>;
-      evidenceItems: $ObjectMetadata.Link<EvidenceArtifact, true>;
-      governingProfile: $ObjectMetadata.Link<GovernanceProfile, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco1ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseSlug'
+       *   display name: 'CanonicalTargetId'
        */
-      caseSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseTitle'
+       *   display name: 'ConceptNodeId'
        */
-      caseTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplexityScore'
-       */
-      complexityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +193,15 @@ export interface OperationalCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Domain'
+       *   display name: 'CrosswalkEdgeId'
        */
-      domain: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +217,33 @@ export interface OperationalCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'MappingRelation'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface OperationalCase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OperationalCase';
+    rid: 'ri.Isco1CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperationalCase = {
+export const Isco1CrosswalkEdge = {
   type: 'object',
-  apiName: 'OperationalCase',
+  apiName: 'Isco1CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperationalCase',
+    rid: 'ri.Isco1CrosswalkEdge',
   },
-} satisfies OperationalCase & { internalDoNotUseMetadata: { rid: string } } as OperationalCase;
+} satisfies Isco1CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1CrosswalkEdge;
