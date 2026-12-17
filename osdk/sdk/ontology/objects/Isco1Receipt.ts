@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManagementUnit } from './ManagementUnit.js';
-import type { OperationalCase } from './OperationalCase.js';
+import type { Isco1SchemeEntry } from './Isco1SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ManagementRole {
+export namespace Isco1Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModified'
-    | 'roleCode'
-    | 'roleName'
-    | 'roleNameJa'
-    | 'seniorityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cases: OperationalCase.ObjectSet;
-    readonly parentUnit: $SingleLinkAccessor<ManagementUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace ManagementRole {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +70,39 @@ export namespace ManagementRole {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'ReceiptId'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RoleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleName'
+     *   display name: 'RootCid'
      */
-    readonly roleName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleNameJa'
+     *   display name: 'SchemeEntryId'
      */
-    readonly roleNameJa: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeniorityLevel'
+     *   display name: 'StorageBackend'
      */
-    readonly seniorityLevel: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ManagementRole {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ManagementRole, ManagementRole.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1Receipt, Isco1Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ManagementRole.Props = keyof ManagementRole.Props,
-  > = $Osdk.Instance<ManagementRole, OPTIONS, K>;
+    K extends keyof Isco1Receipt.Props = keyof Isco1Receipt.Props,
+  > = $Osdk.Instance<Isco1Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ManagementRole.Props = keyof ManagementRole.Props,
+    K extends keyof Isco1Receipt.Props = keyof Isco1Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ManagementRole extends $ObjectTypeDefinition {
+export interface Isco1Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ManagementRole';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ManagementRole.ObjectSet;
-    props: ManagementRole.Props;
-    linksType: ManagementRole.Links;
-    strictProps: ManagementRole.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ManagementRole';
-    description: 'A specific management role definition within ISCO Major 1, mapping to a sub-major group occupation.';
-    displayName: 'Management Role';
+    objectSet: Isco1Receipt.ObjectSet;
+    props: Isco1Receipt.Props;
+    linksType: Isco1Receipt.Links;
+    strictProps: Isco1Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1.';
+    displayName: 'ISCO-1 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface ManagementRole extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cases: $ObjectMetadata.Link<OperationalCase, true>;
-      parentUnit: $ObjectMetadata.Link<ManagementUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +193,6 @@ export interface ManagementRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +205,39 @@ export interface ManagementRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'ReceiptId'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleName'
+       *   display name: 'RootCid'
        */
-      roleName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleNameJa'
+       *   display name: 'SchemeEntryId'
        */
-      roleNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeniorityLevel'
+       *   display name: 'StorageBackend'
        */
-      seniorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ManagementRole extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ManagementRole';
+    rid: 'ri.Isco1Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ManagementRole = {
+export const Isco1Receipt = {
   type: 'object',
-  apiName: 'ManagementRole',
+  apiName: 'Isco1Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ManagementRole',
+    rid: 'ri.Isco1Receipt',
   },
-} satisfies ManagementRole & { internalDoNotUseMetadata: { rid: string } } as ManagementRole;
+} satisfies Isco1Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1Receipt;
