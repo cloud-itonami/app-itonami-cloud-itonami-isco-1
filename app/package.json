@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.17.1",
   "itonami": {
     "id": "network.itonami.isco1",
     "title": "ISCO Major 1 — Managers",
@@ -10,13 +11,14 @@
     "runtime": "restricted-wasm-v1"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "build": "itonami-app build",
+    "test": "itonami-app test",
     "tauri": "tauri",
-    "build:desktop": "npm run build && tauri build --no-bundle",
-    "build:android": "sh scripts/android-apk.sh"
+    "android": "itonami-app android",
+    "build:desktop": "itonami-app build && tauri build --no-bundle"
   },
   "devDependencies": {
+    "@itonami/series-app": "github:cloud-itonami/itonami-lib#d96c90d47d194a3bff6fbd49d0ec027862fac895",
     "@tauri-apps/cli": "3.0.0-alpha.6"
   }
 }
