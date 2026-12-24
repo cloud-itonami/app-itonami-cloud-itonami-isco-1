@@ -7,4 +7,4 @@ on:
     paths: ["app/**", "blueprint.edn", "physics.edn", "docs/samples/**", ".github/workflows/app.yml"]
 jobs:
   test:
-    uses: cloud-itonami/itonami-lib/.github/workflows/app.yml@d96c90d47d194a3bff6fbd49d0ec027862fac895
+    uses: cloud-itonami/itonami-lib/.github/workflows/app.yml@d4281d54df11915d18cf3e1de88f3b410f37f655
