@@ -1,0 +1,13 @@
+{
+  "schema": "kotoba.app.client-runtime.v1",
+  "target": "browser",
+  "profile": "restricted-wasm-v1",
+  "entry": "index.html",
+  "local-state": {
+    "adapter": "memory",
+    "schema": "itonami.series.isco1.v1",
+    "version": 1
+  },
+  "workers": [],
+  "operations": []
+}
